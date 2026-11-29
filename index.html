@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a51f48">
+  <title>Для самой любимой мамы ❤️</title>
+  <style>
+    :root {
+      --wine: #74152f;
+      --berry: #a51f48;
+      --rose: #e84b73;
+      --pink: #ffb6c8;
+      --cream: #fff7f5;
+      --ink: #582333;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.5) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 30%, rgba(255,255,255,.4) 0 2px, transparent 3px),
+        linear-gradient(135deg, #8d173c, #d83c68 52%, #f18aa0);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      color: rgba(255, 226, 234, .78);
+      font-size: 20px;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 2px 3px rgba(80, 0, 25, .15));
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(70px, 110vh, 0) rotate(420deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(920px, calc(100% - 32px));
+      margin: 34px auto;
+      padding: 22px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: clamp(28px, 6vw, 66px) clamp(20px, 6vw, 70px);
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 30px;
+      background: rgba(255, 248, 247, .95);
+      box-shadow: 0 24px 70px rgba(63, 0, 22, .28);
+    }
+
+    .card::before, .card::after {
+      content: '✿';
+      position: absolute;
+      color: rgba(216, 60, 104, .13);
+      font-size: 150px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .card::before { top: -36px; left: -23px; transform: rotate(-25deg); }
+    .card::after { bottom: -48px; right: -18px; transform: rotate(25deg); }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--berry);
+      font: 700 12px/1.4 Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .bouquet {
+      margin: 2px 0 12px;
+      font-size: clamp(48px, 9vw, 76px);
+      line-height: 1.2;
+      filter: drop-shadow(0 5px 5px rgba(144, 24, 60, .12));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-7px); } }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--wine);
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 18px auto 0;
+      max-width: 620px;
+      color: #8b4055;
+      font-size: clamp(17px, 2.5vw, 21px);
+      line-height: 1.65;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: min(330px, 80%);
+      margin: 30px auto;
+      color: var(--rose);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, #e8a0b2);
+    }
+    .divider::after { transform: rotate(180deg); }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: clamp(18px, 2.6vw, 22px);
+      line-height: 1.8;
+    }
+    .message strong { color: var(--berry); }
+
+    .signature {
+      margin: 24px 0 0;
+      color: var(--berry);
+      font-size: 23px;
+      font-style: italic;
+    }
+
+    .prompt {
+      margin: 42px 0 16px;
+      color: var(--wine);
+      font-size: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 20px;
+      color: white;
+      background: linear-gradient(135deg, #a51f48, #e84b73);
+      box-shadow: 0 7px 18px rgba(165, 31, 72, .2);
+      font: 700 15px Arial, sans-serif;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(165,31,72,.28); }
+    button:focus-visible { outline: 3px solid #74152f; outline-offset: 4px; }
+
+    .note {
+      display: none;
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 22px auto 0;
+      padding: 22px;
+      border: 1px solid #f3c1ce;
+      border-radius: 20px;
+      background: #fff0f3;
+      color: #743047;
+      font-size: 19px;
+      line-height: 1.7;
+      animation: appear .35s ease both;
+    }
+    .note.show { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bottom-heart {
+      position: relative;
+      z-index: 1;
+      margin: 34px 0 0;
+      color: #d33d68;
+      font-size: 25px;
+      letter-spacing: 8px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 18px 0 0;
+      text-align: center;
+      color: rgba(255,255,255,.9);
+      font: 13px Arial, sans-serif;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 18px, 920px); margin: 10px auto; padding: 8px; }
+      .card { border-radius: 22px; }
+      .buttons { flex-direction: column; align-items: stretch; }
+      button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" aria-hidden="true" id="petals"></div>
+
+  <main class="page">
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">Самому дорогому человеку</p>
+      <div class="bouquet" aria-hidden="true">💐🌹💗🌷</div>
+      <h1 id="title">Любимой мамочке!</h1>
+      <p class="subtitle">Пусть каждый день приносит тебе радость, нежность и поводы для улыбки.</p>
+
+      <div class="divider" aria-hidden="true">♥</div>
+
+      <p class="message">
+        Мамочка, спасибо тебе за твою <strong>любовь, заботу и поддержку</strong>.
+        Ты делаешь мир добрее и уютнее, а рядом с тобой всегда тепло.
+        Желаю тебе крепкого здоровья, счастья, исполнения желаний и побольше
+        прекрасных моментов. Пусть в твоей жизни будет столько же радости,
+        сколько ты даришь мне каждый день!
+      </p>
+      <p class="signature">Я тебя очень люблю! ❤️</p>
+
+      <div class="prompt">А теперь выбери маленький сюрприз 🌸</div>
+      <div class="buttons">
+        <button type="button" data-note="note1">Нажми на цветочек 🌹</button>
+        <button type="button" data-note="note2">Открой сердечко 💗</button>
+        <button type="button" data-note="note3">Ещё одно чудо ✨</button>
+      </div>
+
+      <div class="note" id="note1" role="status">🌹 Этот цветочек — для тебя! Пусть каждый день расцветает улыбками, добрыми встречами и приятными неожиданностями.</div>
+      <div class="note" id="note2" role="status">💗 Моё сердечко всегда наполнено любовью к тебе. Спасибо, что ты у меня есть!</div>
+      <div class="note" id="note3" role="status">✨ Загадай желание! Пусть оно обязательно сбудется, а впереди ждёт много счастливых и светлых дней.</div>
+
+      <div class="bottom-heart" aria-hidden="true">♥ ♥ ♥</div>
+    </section>
+    <footer>С любовью и самыми тёплыми пожеланиями 💕</footer>
+  </main>
+
+  <script>
+    // Создаём лёгкий дождь из лепестков.
+    const petals = document.getElementById('petals');
+    const symbols = ['🌸', '❤', '✿', '🌷'];
+
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.textContent = symbols[i % symbols.length];
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDuration = `${9 + Math.random() * 12}s`;
+      petal.style.animationDelay = `${-Math.random() * 18}s`;
+      petal.style.fontSize = `${14 + Math.random() * 15}px`;
+      petals.appendChild(petal);
+    }
+
+    // Показываем выбранное тёплое пожелание.
+    document.querySelectorAll('[data-note]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.note').forEach((note) => note.classList.remove('show'));
+        const note = document.getElementById(button.dataset.note);
+        if (note) note.classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>
